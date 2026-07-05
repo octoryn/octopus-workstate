@@ -1,0 +1,80 @@
+{
+  "name": "octopus-workstate",
+  "version": "0.2.0",
+  "description": "Workstate: the governed work-state layer where every task is a verifiable provenance chain — origin, dependencies, ownership, transitions, and evidence — not a to-do.",
+  "license": "Apache-2.0",
+  "author": "Ran Tao <ran@octopusos.ai>",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/octoryn/octopus-workstate.git"
+  },
+  "homepage": "https://github.com/octoryn/octopus-workstate#readme",
+  "bugs": {
+    "url": "https://github.com/octoryn/octopus-workstate/issues"
+  },
+  "keywords": [
+    "work-state",
+    "task-graph",
+    "ready-queue",
+    "dependency",
+    "state-machine",
+    "audit",
+    "tamper-evident",
+    "causal",
+    "agent",
+    "octopus",
+    "octoryn"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./storage/jsonl": {
+      "types": "./dist/storage/jsonl.d.ts",
+      "default": "./dist/storage/jsonl.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "octopus-workstate": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "docs",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "coverage": "node --import tsx --test --experimental-test-coverage tests/*.test.ts",
+    "example": "tsx examples/triage.ts",
+    "cli": "tsx src/cli.ts",
+    "format": "prettier --write \"src/**/*.ts\" \"tests/**/*.ts\" \"examples/**/*.ts\"",
+    "format:check": "prettier --check \"src/**/*.ts\" \"tests/**/*.ts\" \"examples/**/*.ts\"",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "prepublishOnly": "npm run typecheck && npm run format:check && npm run lint && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "@types/node": "^22.10.0",
+    "eslint": "^9.17.0",
+    "prettier": "^3.4.2",
+    "tsx": "^4.22.0",
+    "typescript": "^5.7.0",
+    "typescript-eslint": "^8.19.0"
+  },
+  "dependencies": {
+    "octopus-evidence": "^0.2.0"
+  }
+}
