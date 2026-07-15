@@ -63,6 +63,7 @@ graph.verify(); // { ok: true } — the audit chain re-verifies independently
 
 `octopus-workstate` 可执行程序是一个 beads 风格的接口，架设在一个 JSONL 存储之上——而这个存储
 *就是*防篡改审计链本身。每个命令都接受 `--json` 以供 agent 使用。
+npm 包也会安装 `workstate` 作为短别名；下方示例使用这个短命令。
 
 ```sh
 workstate add WORK-1 "Review flagged draft" --note "from obs-4821" --origin observation

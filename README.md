@@ -64,8 +64,8 @@ Run the end-to-end example: `node --import tsx examples/triage.ts`.
 
 The `octopus-workstate` bin is a beads-style interface over a JSONL store that
 *is* the tamper-evident audit chain. Every command takes `--json` for agents.
-The examples below abbreviate the bin to `workstate` (e.g. `alias
-workstate=octopus-workstate`); the installed executable is `octopus-workstate`.
+The npm package also installs `workstate` as a short alias, which the examples
+below use.
 
 ```sh
 # a structured work-origin ref (where this work came from), not just free text
