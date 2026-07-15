@@ -43,7 +43,8 @@
     "./package.json": "./package.json"
   },
   "bin": {
-    "octopus-workstate": "dist/cli.js"
+    "octopus-workstate": "dist/cli.js",
+    "workstate": "dist/cli.js"
   },
   "files": [
     "dist",
@@ -63,7 +64,9 @@
     "format:check": "prettier --check \"src/**/*.ts\" \"tests/**/*.ts\" \"examples/**/*.ts\"",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "prepublishOnly": "npm run typecheck && npm run format:check && npm run lint && npm test && npm run build"
+    "verify": "npm run typecheck && npm run format:check && npm run lint && npm test && npm run build",
+    "release:smoke": "npm pack --dry-run",
+    "prepublishOnly": "npm run verify && npm run release:smoke"
   },
   "devDependencies": {
     "@eslint/js": "^9.17.0",
